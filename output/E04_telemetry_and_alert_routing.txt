@@ -1,0 +1,63 @@
+CASE-M205 - E04 TELEMETRY COLLECTION AND ALERT ROUTING
+
+1. IDENTITY AND ACCESS MONITORING
+
+AWS:
+Use AWS CloudTrail to capture identity and API activity. Monitor IAM changes, privileged actions, failed authentication attempts and workload identity activity. Use Amazon GuardDuty and Security Hub to identify relevant threats and security findings.
+
+Azure:
+Use Microsoft Entra ID sign-in and audit logs to monitor authentication, privileged role assignments and identity changes. Use Microsoft Defender for Cloud and Microsoft Sentinel for security monitoring and investigation.
+
+2. NETWORK MONITORING
+
+AWS:
+Collect VPC Flow Logs and monitor security group changes, public exposure and unexpected network connections. Route relevant findings to Security Hub and configured alerting workflows.
+
+Azure:
+Collect Azure Network Watcher and NSG flow information where supported. Monitor network security group changes and unexpected access through Microsoft Defender for Cloud and Microsoft Sentinel.
+
+3. STORAGE AND DATA MONITORING
+
+AWS:
+Enable S3 data event logging through CloudTrail. Monitor public access configuration, object reads, writes and unusual access patterns. Use S3 Block Public Access and appropriate encryption controls.
+
+Azure:
+Enable Azure Storage diagnostic logging. Monitor blob access, public exposure and storage configuration changes. Use Microsoft Defender for Storage and appropriate encryption and access controls.
+
+4. AI AND APPLICATION MONITORING
+
+AWS:
+Collect application and AI service audit events, model invocation metadata, identity activity and agent tool execution records. Monitor unauthorised model selection, suspicious prompt activity, excessive tool permissions and out-of-scope retrieval.
+
+Azure:
+Collect Azure AI service diagnostic logs and relevant application telemetry. Monitor model deployment changes, identity permissions, AI application access and suspicious agent activity. Use Microsoft Defender and Microsoft Sentinel where applicable.
+
+Sensitive prompts and personal data should be minimised or redacted in logs. Access to retained security evidence should be restricted.
+
+5. ALERT GENERATION AND ROUTING
+
+Generate alerts for:
+- Privileged identity changes.
+- Public storage exposure.
+- Unusual sensitive-data access.
+- Unexpected external administrative connections.
+- Disabled security monitoring.
+- Unapproved model deployment.
+- Suspicious AI tool invocation.
+- Retrieval outside approved data scope.
+
+Route alerts to the central security monitoring function or designated security administrator. High and critical findings should receive prompt investigation and escalation. Medium findings should enter the security review queue.
+
+6. INCIDENT RESPONSE AND EVIDENCE PRESERVATION
+
+Preserve relevant identity, network, storage, application and AI audit records. Record timestamps, affected assets, actors, investigation findings, approval decisions and containment actions.
+
+Containment should be authorised and proportionate. Recovery should use an approved restore point or model and policy version, followed by verification of service functionality and security controls.
+
+7. LABORATORY LIMITATIONS
+
+This assessment used synthetic events and a local configuration auditor. It did not configure AWS CloudTrail, Azure Monitor, Microsoft Sentinel, Security Hub or production alert-routing integrations.
+
+The OPS-02 configuration flag was enabled in the student configuration, but actual alert delivery was not independently demonstrated.
+
+The rollback simulator recorded an approval-led recovery decision. It did not change any cloud resource or prove successful recovery. OPS-03 therefore remains an unresolved finding requiring manual verification.

@@ -1,0 +1,6 @@
+security_layer,laboratory_check,cloud_implementation_concept,aws_reference,azure_reference,owasp_or_nist_reference
+Model governance,Reject unapproved synthetic model selection,Model registry and deployment approval,AWS Well-Architected Security Pillar,Microsoft AI Security Benchmark Controls,NIST Generative AI Profile
+Prompt safety,Handle suspicious instruction override request,Independent input/output validation and evaluations,AWS Well-Architected Security Pillar,Azure AI Security Best Practices,OWASP Top 10 for LLM Applications 2025
+Agent tools,Deny privileged simulated tool action,Service identities and least-privilege tool credentials,AWS IAM Security Best Practices,Microsoft AI Security Benchmark Controls,OWASP Top 10 for LLM Applications 2025
+Retrieval,Deny out-of-scope data access request,Per-user authorisation and access filtering,AWS Well-Architected Data Protection,Microsoft AI Security Benchmark Controls,OWASP Top 10 for LLM Applications 2025
+Privacy,Protect sensitive interaction content,Redaction data minimisation and controlled log access,AWS Well-Architected Data Protection,Azure AI Security Best Practices,NIST Generative AI Profile

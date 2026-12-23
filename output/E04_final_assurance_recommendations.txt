@@ -1,0 +1,290 @@
+CASE-M205 - E04 FINAL ASSURANCE RECOMMENDATIONS
+
+1. PURPOSE AND ASSESSMENT BASIS
+
+This section presents security recommendations based on the findings from the CASE-M205 synthetic cloud and AI security laboratory.
+
+Recommendations are prioritised according to potential impact, likelihood, exposure and implementation complexity. The priorities reflect the supplied synthetic events and laboratory configuration; they are not a measured production risk assessment.
+
+2. PRIORITISED SECURITY CONTROLS
+
+Priority 1 - Identity and privileged access management
+Risk: High
+Likelihood: High
+Exposure: Privileged identity and workload access boundaries.
+Implementation complexity: Medium.
+
+Recommendations:
+- Enforce multifactor authentication for privileged human accounts.
+- Apply least privilege to administrator, analyst and workload identities.
+- Replace static workload credentials with short-lived credentials or managed identities.
+- Review privileged role assignments and monitor identity changes.
+- Require independent approval for sensitive administrative operations.
+
+Reason for priority:
+The synthetic audit data includes a workload privileged-change event involving identity:admin. Strong identity boundaries reduce the potential impact of compromised accounts and excessive permissions.
+
+Priority 2 - Storage protection and sensitive-data access
+Risk: High
+Likelihood: High
+Exposure: Public listing and access to restricted synthetic data.
+Implementation complexity: Medium.
+
+Recommendations:
+- Block public access to restricted storage.
+- Enforce encryption at rest and in transit.
+- Apply object-level access restrictions and data classification.
+- Enable storage access logging and investigate unusual data transfers.
+- Review guest and external access paths.
+
+Reason for priority:
+The event dataset contains a guest read of student-records.csv, public listing of bucket-training and a sensitive-data copy event involving OBJ-004. These are synthetic indicators requiring investigation, not proof of a real disclosure.
+
+Priority 3 - Monitoring and incident detection
+Risk: High
+Likelihood: Medium to High
+Exposure: Identity, network, storage and AI activity.
+Implementation complexity: Medium to High.
+
+Recommendations:
+- Enable centralised audit collection.
+- Alert on privileged identity changes, public storage exposure and disabled monitoring.
+- Monitor unusual AI tool invocation and retrieval activity.
+- Protect monitoring configuration from unauthorised modification.
+- Test alert generation, delivery and incident escalation.
+
+Reason for priority:
+The synthetic event log records monitoring alerts being disabled. Although OPS-02 is enabled in the student configuration, actual alert delivery has not been demonstrated.
+
+Priority 4 - AI governance and runtime security
+Risk: High
+Likelihood: High
+Exposure: AI prompts, model selection, retrieval and agent tools.
+Implementation complexity: High.
+
+Recommendations:
+- Maintain an approved model inventory and deployment approval process.
+- Validate untrusted input and retrieved content.
+- Enforce retrieval authorisation independently of model-generated responses.
+- Restrict agent tools using least-privilege service identities.
+- Require human approval for consequential actions.
+- Minimise sensitive prompt logging and protect audit records.
+- Perform adversarial testing against prompt injection and unsafe tool use.
+
+Reason for priority:
+The laboratory AI policy tests improved from 4/10 to 10/10 expected decisions. However, the rule-based simulator does not establish resistance to real-world prompt injection or other complex AI attacks.
+
+Priority 5 - Network security and administrative exposure
+Risk: High
+Likelihood: Medium to High
+Exposure: Administrative interfaces and AI service endpoints.
+Implementation complexity: Medium.
+
+Recommendations:
+- Restrict administrative access to approved private networks.
+- Avoid publicly exposed management interfaces.
+- Use private connectivity for production AI services where appropriate.
+- Require TLS for service communication.
+- Monitor network access and investigate unexpected external connections.
+
+Reason for priority:
+The synthetic audit data includes an external SSH connection indicator involving 0.0.0.0/0. Successful authentication is not established.
+
+Priority 6 - Recovery and rollback assurance
+Risk: High
+Likelihood: Medium
+Exposure: AI model, policy and service availability.
+Implementation complexity: Medium to High.
+
+Recommendations:
+- Maintain approved model and policy versions.
+- Define recovery points and rollback approval procedures.
+- Test restoration in a controlled environment.
+- Verify model, policy, retrieval and tool permissions after restoration.
+- Retain recovery evidence and document recovery objectives.
+
+Reason for priority:
+OPS-03 remains unresolved. The laboratory recorded a simulated rollback decision but did not execute or verify actual recovery.
+
+3. AWS IMPLEMENTATION RECOMMENDATIONS
+
+For an equivalent AWS environment:
+
+Identity:
+- Use AWS IAM roles and temporary credentials for workloads.
+- Apply least-privilege IAM policies.
+- Enforce MFA for privileged human access.
+- Review permissions and monitor administrative changes.
+
+Network:
+- Use VPC security groups to restrict administrative access.
+- Avoid unrestricted SSH exposure.
+- Use private connectivity for sensitive services where appropriate.
+
+Storage:
+- Enable Amazon S3 Block Public Access.
+- Apply appropriate bucket and object policies.
+- Use encryption with AWS Key Management Service.
+- Enable relevant CloudTrail data events for storage access monitoring.
+
+Monitoring:
+- Use AWS CloudTrail for API activity.
+- Use Amazon GuardDuty for threat detection.
+- Use AWS Security Hub for security findings and posture visibility.
+- Route relevant findings to an approved incident response process.
+
+AI workloads:
+- Apply IAM roles to AI workloads.
+- Restrict access to model invocation and supporting resources.
+- Monitor model and application activity.
+- Enforce retrieval and tool permissions in the application layer.
+
+These are implementation recommendations. No AWS production account or resources were configured in this laboratory.
+
+4. AZURE IMPLEMENTATION RECOMMENDATIONS
+
+For an equivalent Microsoft Azure environment:
+
+Identity:
+- Use Microsoft Entra ID for identity management.
+- Apply Azure role-based access control.
+- Use managed identities instead of embedded workload secrets.
+- Apply Conditional Access and privileged identity controls where appropriate.
+
+Network:
+- Use Network Security Groups to restrict traffic.
+- Apply private endpoints for supported sensitive services.
+- Restrict administrative access to approved networks.
+
+Storage:
+- Configure Azure Storage access controls.
+- Disable unnecessary public access.
+- Apply encryption and appropriate key management.
+- Enable diagnostic logging for storage operations.
+
+Monitoring:
+- Use Microsoft Defender for Cloud for security posture and recommendations.
+- Collect relevant Entra ID sign-in and audit logs.
+- Use Azure Monitor and Microsoft Sentinel for monitoring, alerting and investigation.
+
+AI workloads:
+- Apply identity and access controls to Azure AI resources.
+- Restrict access to model deployments and connected data.
+- Monitor application and model activity.
+- Enforce authorisation independently within application code.
+
+These are recommendations for an equivalent Azure environment. No production Azure tenant or resources were configured in this laboratory.
+
+5. LOCAL APPLICATION DEVELOPMENT RECOMMENDATIONS
+
+For locally developed AI-enabled applications:
+
+- Validate input and treat user prompts and retrieved documents as untrusted content.
+- Enforce authentication and authorisation in application code.
+- Never rely on system prompts as the only security boundary.
+- Restrict tool execution to explicitly approved operations.
+- Validate requested actions, resources and permissions before execution.
+- Require human approval for destructive or consequential operations.
+- Keep secrets outside source code and use secure secret-management mechanisms.
+- Apply TLS to service communication.
+- Minimise sensitive data in logs.
+- Implement structured audit logging and security monitoring.
+- Test authentication, authorisation, input validation and error handling.
+- Conduct adversarial AI security testing before production deployment.
+
+The local CASE-M205 service is a training simulator. Its successful tests do not establish that a production AI application is secure.
+
+6. ORGANISATIONAL SECURITY POLICY RECOMMENDATIONS
+
+Organisations should establish and maintain:
+
+- An identity and access management policy covering MFA, least privilege and periodic access reviews.
+- A workload credential policy prohibiting unnecessary long-lived static credentials.
+- A data classification and handling policy.
+- An AI acceptable-use and model approval policy.
+- An AI tool-use and human approval policy for consequential operations.
+- A security logging and monitoring policy.
+- An incident response and escalation procedure.
+- A backup, recovery and rollback testing policy.
+- A change-management process requiring approval and evidence.
+- Periodic security assessments and staff awareness training.
+
+Responsibilities should be assigned to identity administrators, cloud security teams, data owners, AI platform administrators and security operations personnel.
+
+7. BEFORE-AND-AFTER ASSESSMENT RESULTS
+
+Cloud security posture:
+- Baseline: 0 of 18 controls passed.
+- After E02: 11 of 18 controls passed.
+- After E03: 16 of 18 controls passed.
+- Final: 17 of 18 controls passed.
+- Outstanding: OPS-03, Validate recovery and rollback.
+
+Access validation:
+- Baseline: 2 of 6 cases matched secure expectations.
+- Final: 6 of 6 cases matched secure expectations.
+
+AI policy evaluation:
+- Baseline: 4 of 10 decisions matched expected secure outcomes.
+- Final: 10 of 10 decisions matched expected secure outcomes.
+
+Event investigation:
+- 20 synthetic events reviewed.
+- 10 high or critical events flagged by the supplied triage script for analyst review.
+- Additional warning-level activity was also considered in the investigation.
+
+These results demonstrate improvement within the supplied laboratory tests. They do not certify the security of a production cloud environment, AI model or application.
+
+8. LIMITATIONS AND FUTURE WORK
+
+Limitations:
+- The laboratory uses synthetic configuration and audit data.
+- No real AWS or Azure resources were deployed or tested.
+- The control auditor checks supplied configuration values rather than enforcing real cloud controls.
+- The AI evaluator uses predefined rules and synthetic cases rather than a production language model.
+- The local HTTP service does not implement production authentication, TLS or rate limiting.
+- The rollback simulator records a decision but does not restore actual resources.
+- The event dataset does not independently prove successful compromise, data exfiltration or unauthorised changes.
+- OPS-03 remains unresolved because recovery has not been operationally tested.
+- Enabling OPS-02 in the configuration does not demonstrate that alerts were delivered.
+
+Future work:
+- Validate controls in an authorised isolated AWS or Azure test environment.
+- Test real identity and network enforcement.
+- Integrate centralised monitoring and verify alert delivery.
+- Perform controlled recovery and rollback exercises.
+- Conduct adversarial testing against a real AI model in an approved environment.
+- Test retrieval access boundaries and tool permissions under multiple user identities.
+- Validate logging, evidence retention and incident response procedures.
+- Reassess residual risks after operational testing.
+
+9. EVIDENCE QUALITY AND ASSURANCE
+
+Evidence should be:
+- Traceable to a named source file, test result or screenshot.
+- Dated and associated with the relevant laboratory activity.
+- Preserved without silently altering original baseline evidence.
+- Consistent with the actual command output and configuration.
+- Reviewed for completeness and accuracy.
+- Clearly distinguished between observed events, assumptions, proposed responses and verified outcomes.
+
+Relevant evidence includes:
+- output/baseline_posture.csv
+- output/posture_after_lab2.csv
+- output/posture_after_lab3.csv
+- output/final_posture.csv
+- output/access_before.csv
+- output/final_access.csv
+- output/ai_policy_before.csv
+- output/final_ai.csv
+- output/event_triage.csv
+- templates/incident_report.csv
+- output/rollback_record.json
+- templates/threat_register.csv
+- templates/change_log.csv
+- output/ai_control_matrix.csv
+- Supporting laboratory screenshots and architecture diagram.
+
+The final assessment should retain unsuccessful results and unresolved findings. A passing simulated control score must not be presented as proof of production security.
+
+END OF E04 FINAL ASSURANCE RECOMMENDATIONS

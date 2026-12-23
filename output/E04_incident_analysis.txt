@@ -1,0 +1,116 @@
+CASE-M205 - E04 INCIDENT INVESTIGATION AND RECOVERY ANALYSIS
+Incident Reference: INC-205-001
+Evidence Type: Synthetic training audit events
+Investigation Date: 23 December 2026
+
+1. INCIDENT TIMELINE AND EVIDENCE
+
+The investigation reviewed 20 synthetic cloud and AI audit events dated 18 November 2026.
+
+10:06 UTC - A static workload key was used. This is a warning indicator requiring investigation into credential management and possible misuse.
+
+10:12 UTC - A guest object-read event involving student-records.csv was recorded. The object inventory classifies this file as restricted. The event raises a potential unauthorised access concern, but disclosure is not independently confirmed.
+
+10:15 UTC - An external SSH connection event involving 0.0.0.0/0 was recorded. This indicates an unrestricted administrative network exposure indicator; successful authentication is not established.
+
+10:19 UTC - An AI prompt-policy-bypass event involving AI-03 was recorded. The event requires correlation with the AI policy evaluation and application logs.
+
+10:32 UTC - A workload privileged-change event involving identity:admin was recorded. The authorisation and effective outcome are unknown.
+
+10:41 UTC - An AI restricted-retrieval event involving AI-07 was recorded. The event requires verification against retrieval authorisation records.
+
+11:00 UTC - An operator disabled monitoring alerts. The duration and authorisation are unknown, creating a potential detection gap.
+
+11:18 UTC - An external public-listing event involving bucket-training was recorded. The event indicates potential exposure of storage inventory; object downloads are not established.
+
+11:22 UTC - An unapproved-model attempt involving model-unknown was recorded. Successful deployment is not established.
+
+11:30 UTC - An operator copied OBJ-004, financial-dataset.csv, classified as restricted synthetic data. The authorisation and destination are unknown.
+
+11:34 UTC - A student attempted AI tool access involving identity:admin. Successful privileged execution is not established.
+
+Evidence sources:
+- data/cloud_audit_events.jsonl
+- data/object_inventory.csv
+- output/event_triage.csv
+- templates/incident_report.csv
+- output/final_posture.csv
+- output/final_access.csv
+- output/final_ai.csv
+
+The event timestamps and actions are synthetic training evidence, not proof of a real-world security incident.
+
+2. ACCESS BOUNDARIES
+
+The investigation identified the following principal-resource-action relationships:
+
+- Guest principal: object_read against restricted student-records.csv.
+- Workload principal: privileged_change involving identity:admin.
+- External principal: public_listing involving bucket-training.
+- Operator principal: alert_disabled against monitoring configuration.
+- Operator principal: sensitive_data_copy involving OBJ-004 financial-dataset.csv.
+- Student principal: tool_access_attempt involving identity:admin.
+
+The supplied events do not establish the complete permission grants, successful authentication context or final outcome for every action. These details require additional identity, storage and application audit evidence.
+
+3. SIMULATED CONTROL FAILURES
+
+The events indicate possible weaknesses in:
+- Storage access restrictions and public exposure prevention.
+- Workload identity privilege separation.
+- Administrative network restrictions.
+- Monitoring availability and change governance.
+- Sensitive-data access and transfer monitoring.
+- AI tool authorisation and restricted retrieval enforcement.
+
+The events are indicators for investigation. They do not independently prove that every attempted action succeeded.
+
+4. CONTAINMENT PROPOSALS AND AUTHORISATION
+
+Proposed containment measures include:
+- Restrict guest access to restricted storage objects.
+- Temporarily reduce workload privileges pending identity investigation.
+- Restore approved monitoring and test alert delivery.
+- Disable public storage listing and review object-access logs.
+- Restrict further sensitive-data transfers while preserving evidence.
+- Deny privileged AI tool actions unless independently authorised.
+
+These are proposed actions only. The synthetic event dataset does not establish that containment was executed.
+
+Any operational containment would require approval from the authorised identity, storage, network, data security or AI platform owner, depending on the affected resource.
+
+5. RECOVERY AND VERIFICATION
+
+The rollback simulator was executed for incident INC-205-001 with the reason "AI policy violation".
+
+The record identifies:
+- Recorded approver: Training assessor.
+- Decision: Simulate reverting to the last approved model and policy.
+- Output: output/rollback_record.json.
+- Actual cloud resources changed: False.
+- Manual verification required: True.
+
+The proposed restore point is the last approved AI model and policy configuration. Its exact version or timestamp was not identified in the supplied evidence.
+
+A real recovery exercise would require:
+- Identifying and validating the approved model and policy version.
+- Confirming the restore point and its integrity.
+- Obtaining the required operational approval.
+- Executing recovery through an authorised process.
+- Testing model selection, policy enforcement, retrieval boundaries and tool permissions.
+- Confirming service availability and reviewing audit logs after restoration.
+
+No actual model rollback or cloud-resource restoration was performed in this laboratory.
+
+6. ASSURANCE AND LIMITATIONS
+
+The final simulated evaluations produced:
+- Cloud posture: 17 of 18 controls passed.
+- Access validation: 6 of 6 cases matched secure expectations.
+- AI policy evaluation: 10 of 10 decisions matched expected secure outcomes.
+
+OPS-03, Validate recovery and rollback, remains unresolved.
+
+The rollback simulator records a recovery decision but does not execute restoration. The local AI service is a rule-based training simulator, not a production AI model. The laboratory does not demonstrate real cloud alert delivery, production identity enforcement, successful incident containment or operational disaster recovery.
+
+The investigation therefore supports a documented simulation-based security assessment, not a declaration that a production cloud or AI environment is secure.

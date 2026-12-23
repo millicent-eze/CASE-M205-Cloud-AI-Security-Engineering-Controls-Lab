@@ -1,0 +1,9 @@
+{
+  "incident_id": "INC-205-001",
+  "reason": "AI policy violation",
+  "approved_by": "Training assessor",
+  "decision": "simulate_revert_to_last_approved_model_and_policy",
+  "timestamp_utc": "2026-12-23T20:23:44.630962+00:00",
+  "actual_cloud_resources_changed": false,
+  "requires_manual_verification": true
+}

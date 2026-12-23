@@ -1,0 +1,18 @@
+timestamp_utc,control_id,old_value,new_value,reason,approver,evidence_file
+2026-12-20T05:47:01Z,ID-03,"storage:read, storage:write, identity:admin","storage:read","Removed excessive analyst permissions to enforce least privilege","N/A - Individual student lab","output/access_after.csv"
+2026-12-20T05:47:01Z,ID-04,"storage:read, storage:write, identity:admin","storage:read","Removed excessive workload permissions to enforce least privilege","N/A - Individual student lab","output/access_after.csv"
+2026-12-20T06:00:00Z,ID-01,"admin_mfa=false","admin_mfa=true","Enabled MFA for privileged administrators","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,ID-02,"static_workload_keys=true","static_workload_keys=false","Disabled static workload credentials to favour short-lived workload identity","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,NET-01,"0.0.0.0/0","192.168.56.0/24","Restricted simulated administrative access to the private host-only subnet","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,NET-02,"true","false","Disabled public exposure of the simulated AI endpoint","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,NET-03,"false","true","Required TLS for the simulated cloud service configuration","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,DATA-01,"true","false","Disabled public read access to restricted training storage","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,DATA-02,"false","true","Enabled simulated encryption at rest for restricted data","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,DATA-03,"false","true","Enabled simulated object-access auditing","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-20T06:00:00Z,OPS-01,"false","true","Enabled simulated audit logging for accountability","N/A - Individual student lab","output/e02_hardened_audit.csv"
+2026-12-23T19:52:26Z,AI-01,false,true,Enforced approved-model selection,Individual student lab,output/ai_policy_after.csv
+2026-12-23T19:52:26Z,AI-02,false,true,Enabled prompt input guard against suspicious instructions,Individual student lab,output/ai_policy_after.csv
+2026-12-23T19:52:26Z,AI-03,unrestricted,restricted,Restricted simulated agent tool privileges,Individual student lab,output/ai_policy_after.csv
+2026-12-23T19:52:26Z,AI-04,true,false,Disabled sensitive prompt logging to support data minimisation,Individual student lab,output/ai_policy_after.csv
+2026-12-23T19:52:26Z,AI-05,all,approved_only,Restricted retrieval to approved data scope,Individual student lab,output/ai_policy_after.csv
+2026-12-23T20:36:14Z,OPS-02,false,true,Enabled simulated security alert configuration,Individual student lab,config/student_controls.json

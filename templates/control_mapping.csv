@@ -1,0 +1,7 @@
+control_id,aws_reference,azure_reference,lab_evidence,limitation
+"ID-01","AWS IAM Security Best Practices","Microsoft Cloud Security Benchmark - Identity Management","baseline_posture.csv: ID-01; MFA configuration finding","Simulator configuration only; no real AWS IAM or Azure identity tenant was tested"
+"ID-02","AWS IAM Security Best Practices","Microsoft Cloud Security Benchmark - Identity Management","baseline_posture.csv: ID-02; static workload key finding","Simulator configuration only; no real workload identity was deployed"
+"NET-01","AWS VPC Security Groups","Microsoft Cloud Security Benchmark","baseline_posture.csv: NET-01; unrestricted administrative SSH finding","No real VPC, NSG or cloud firewall was configured"
+"DATA-01","AWS S3 Block Public Access","Microsoft Cloud Security Benchmark","baseline_posture.csv: DATA-01; public storage access finding","No real AWS S3 bucket or Azure storage account was tested"
+"AI-03","OWASP Top 10 for LLM Applications; AWS Well-Architected Security Pillar","Microsoft AI Security Benchmark Controls","baseline_posture.csv: AI-03; unrestricted AI tool access finding","Offline AI policy simulation only; no deployed LLM or cloud AI service was tested"
+

@@ -1,0 +1,25 @@
+### 1. Can MFA alone compensate for excessive workload permissions? Explain why not.
+
+No. MFA provides an additional layer of authentication by making it harder for unauthorised individuals to access an account. However, it does not restrict what an authenticated identity is permitted to do.
+
+If a workload identity has excessive permissions, an attacker who compromises that identity may still use those permissions to access, modify or administer resources.
+
+Therefore, MFA must be combined with least-privilege access, short-lived workload credentials and appropriate monitoring. Workload identities should only receive the permissions necessary to perform their assigned tasks.
+
+### 2. What would happen if an AI service were accessible publicly even though its stored dataset were encrypted?
+
+A publicly accessible AI service could still expose the organisation to unauthorised access, misuse and attacks, even when its stored dataset is encrypted.
+
+An attacker might interact with the service, submit malicious prompts, attempt to extract sensitive information through its responses or exploit excessive tool permissions.
+
+Encryption at rest protects stored information, but it does not prevent unauthorised access to an exposed service. Defence in depth therefore requires private connectivity, authenticated access, restricted permissions, input validation and appropriate monitoring.
+
+### 3. Why must an SSH configuration change preserve a tested recovery route?
+
+An SSH configuration change can accidentally prevent administrators from connecting to a server. For example, an incorrect network restriction or authentication setting could lock out legitimate administrators.
+
+A tested recovery route ensures that administrators can regain access if the configuration change causes connectivity problems.
+
+Before applying SSH changes, administrators should verify alternative access, maintain an active session where appropriate and test the new configuration before closing the existing connection.
+
+This reduces the risk of administrative lockout and helps maintain service availability.

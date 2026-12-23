@@ -1,0 +1,19 @@
+ICDFA | CASE-M205 | Cloud and AI Security Engineering Controls
+
+This is an AUTHORISED, OFFLINE security-engineering simulator. It is NOT a real AWS/Azure cloud account or deployed LLM.
+
+1. Read docs/Student_Training_Manual.pdf and docs/Practical_Assessment_Brief.pdf.
+2. Provision an Ubuntu Server VM connected to your separate Linux workstation through a private network.
+3. Install python3 and openssh-server. Copy the CASE_M205_Student_Lab folder to the server.
+4. SSH into the server and run in this folder: python3 scripts/self_test.py
+5. For Lab 1: python3 scripts/control_audit.py --config config/student_controls.json
+6. For Lab 2: python3 scripts/access_validation.py --config config/student_controls.json
+7. For Lab 3: python3 scripts/ai_policy_lab.py --config config/student_controls.json
+8. For Lab 4: python3 scripts/event_triage.py
+9. Edit config/student_controls.json to implement justified security controls, record changes in templates/change_log.csv, and rerun tests.
+10. Optional local service: python3 scripts/local_service.py --config config/student_controls.json
+    From workstation: ssh -L 8845:127.0.0.1:8845 student@SERVER_IP
+    In a separate workstation terminal: curl http://127.0.0.1:8845/health
+11. Never commit SSH keys, real tenant information, passwords, actual AWS tokens or cloud secrets to GitHub.
+
+The reference resources are in docs/Recommended_Study_Links.txt.

@@ -1,0 +1,80 @@
+Module 1: AWS - Well-Architected Security Pillar
+https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/
+Purpose: Shared responsibility, identity, infrastructure and data security.
+
+Module 1: Microsoft - Cloud Security Benchmark Overview
+https://learn.microsoft.com/en-us/security/benchmark/
+Purpose: Multi-cloud security control families and assurance framework.
+
+Module 1: NIST - AI Risk Management Framework
+https://www.nist.gov/itl/ai-risk-management-framework
+Purpose: Govern, map, measure and manage AI risks.
+
+Module 1: AWS - Security Pillar Design Principles
+https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/security.html
+Purpose: Identity foundation, traceability and defence in depth.
+
+Module 1: Microsoft - Azure AI Security Best Practices
+https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices
+Purpose: Security architecture and controls for Azure AI environments.
+
+Module 2: Microsoft - Cloud Security Benchmark Identity Management
+https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-identity-management
+Purpose: Least privilege, workload identities and MFA.
+
+Module 2: AWS - IAM Security Best Practices
+https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+Purpose: Short-lived credentials and least-privilege design.
+
+Module 2: AWS - S3 Block Public Access
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+Purpose: Protect storage and prevent accidental public exposure.
+
+Module 2: AWS - VPC Security Groups
+https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+Purpose: Understand network segmentation and rule scopes.
+
+Module 2: Microsoft - Azure OpenAI Security Baseline
+https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-openai-security-baseline
+Purpose: Provider control mapping for private network, identity and data safeguards.
+
+Module 3: Microsoft - AI Security Benchmark Controls
+https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security
+Purpose: Approved models, least-privileged agents, monitoring and AI red teaming.
+
+Module 3: OWASP - Top 10 for LLM Applications (2025)
+https://genai.owasp.org/llm-top-10/
+Purpose: GenAI risks including prompt injection and sensitive information disclosure.
+
+Module 3: Microsoft - Azure AI Security Best Practices
+https://learn.microsoft.com/en-us/azure/security/fundamentals/ai-security-best-practices
+Purpose: Private endpoints, managed identity, application security.
+
+Module 3: NIST - GenAI Profile to the AI RMF
+https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+Purpose: Responsible and secure generative AI risk management.
+
+Module 3: AWS - Well-Architected Data Protection
+https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/
+Purpose: Classify data and protect data in transit and at rest.
+
+Module 4: Microsoft - Cloud Security Benchmark Logging and Threat Detection
+https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-logging-threat-detection
+Purpose: Collect identity, data, network and workload security evidence.
+
+Module 4: AWS - Security Hub CIS Foundations Control Mapping
+https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html
+Purpose: Configuration posture, audit, IAM and storage checks.
+
+Module 4: NIST - Security and Privacy Controls, SP 800-53
+https://csrc.nist.gov/pubs/sp/800/53/r5/final
+Purpose: Risk-based security control catalogue.
+
+Module 4: Microsoft - Cloud Security Benchmark Control Mapping
+https://learn.microsoft.com/en-us/security/benchmark/
+Purpose: Control domains and implementation guidelines.
+
+Module 4: OWASP - GenAI Application Security Reference
+https://genai.owasp.org/llm-top-10/
+Purpose: Mapping incident types to AI application threat and mitigation categories.
+

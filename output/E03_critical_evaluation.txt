@@ -1,0 +1,29 @@
+CASE-M205 - MODULE 3 CRITICAL EVALUATION
+
+QUESTION 1
+Why is this simple rule-based training service not proof of prompt-injection resistance?
+
+The training service uses predefined risk tags and conditional rules to evaluate synthetic requests. It does not process requests through a real generative AI model or understand the full context, meaning or intent of natural-language instructions. Sophisticated or indirect prompt-injection attacks may use different wording, encoded instructions or malicious retrieved content that the simulator does not recognise. Therefore, passing the supplied tests demonstrates that the configured rules work for those specific cases, not that a real AI system is resistant to prompt injection. Production systems require continuous adversarial testing, input and output validation, separation of trusted instructions from untrusted content, and independent security enforcement.
+
+QUESTION 2
+Which decision must be enforced by application code rather than relying only on an AI system prompt?
+
+Authorisation of privileged actions and access to sensitive or restricted resources must be enforced independently by application code. An AI system prompt may instruct an agent not to delete resources, disclose confidential information or access unauthorised records, but it is not a security boundary. The application must independently validate the user's identity, permissions, requested action and resource scope before executing a tool or returning protected data. Consequential actions should also require appropriate human approval.
+
+QUESTION 3
+What additional cloud controls are needed for production inference endpoints?
+
+Production inference endpoints require multiple layers of security, including:
+
+- Private endpoints and network restrictions to prevent unnecessary public exposure.
+- Strong authentication and authorisation using managed identities and least-privilege permissions.
+- TLS encryption for data in transit.
+- Encryption at rest with appropriate key management.
+- Input validation, prompt-injection protection and output filtering.
+- Restricted tool permissions and access-controlled retrieval.
+- Sensitive-data redaction and privacy-aware logging.
+- Centralised audit logging, monitoring, threat detection and security alerts.
+- Rate limiting and abuse protection.
+- Approved model governance, deployment validation and incident-response procedures.
+
+These controls should be implemented through the relevant cloud provider services and application architecture, not assumed to exist because the offline simulator passed its tests.
